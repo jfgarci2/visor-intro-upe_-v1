@@ -1,0 +1,293 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Visor Geográfico de Proyectos Estratégicos Aprobados — DAP · UPE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0E2747;
+    --navy-2:#143461;
+    --navy-deep:#07182E;
+    --gold:#F4C84A;
+    --gold-2:#E6B62F;
+    --bg:#F3F5F9;
+    --paper:#FFFFFF;
+    --ink:#16243B;
+    --ink-soft:#5C6B82;
+    --line:#E2E8F1;
+    --line-soft:#EDF0F6;
+    --cyan:#2BA6C9;
+    --green:#44B07C;
+    --orange:#EE9A3C;
+    --maxw:1180px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{
+    font-family:'Inter',system-ui,sans-serif;
+    color:var(--ink);
+    background:var(--bg);
+    line-height:1.6;
+    -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:var(--maxw);margin:0 auto;padding:0 28px}
+  .mono{font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
+
+  /* ============ BLOQUE AZUL (cabecera + hero) ============ */
+  .masthead{
+    position:relative;overflow:hidden;color:#fff;
+    background:linear-gradient(160deg,var(--navy-2) 0%,var(--navy) 46%,var(--navy-deep) 100%);
+  }
+  /* cuadrícula de coordenadas tipo mapa, sutil */
+  .masthead::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:
+      linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(120% 90% at 80% 0%,#000 40%,transparent 100%);
+            mask-image:radial-gradient(120% 90% at 80% 0%,#000 40%,transparent 100%);
+  }
+  .topbar{position:relative;z-index:2;border-bottom:1px solid rgba(255,255,255,.1)}
+  .topbar .wrap{display:flex;align-items:center;justify-content:space-between;height:66px;gap:18px}
+  .brand{display:flex;align-items:center;gap:14px;min-width:0}
+  .brand .mark{
+    width:42px;height:42px;flex:none;border-radius:9px;
+    background:var(--gold);color:var(--navy-deep);
+    display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:14px;letter-spacing:.02em;
+  }
+  .brand .who{line-height:1.18;min-width:0}
+  .brand .who b{font-family:'Space Grotesk';font-weight:600;font-size:14px;display:block;color:#fff}
+  .brand .who span{font-size:11.5px;color:#A9BAD2}
+  .coord{font-size:11px;color:#8FA3C2;white-space:nowrap}
+  @media(max-width:640px){.coord{display:none}}
+
+  .hero{position:relative;z-index:2;padding:76px 0 84px}
+  .eyebrow{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'JetBrains Mono';font-size:11px;text-transform:uppercase;letter-spacing:.18em;
+    color:var(--gold);margin-bottom:28px;
+  }
+  .eyebrow .dot{width:7px;height:7px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(244,200,74,.2)}
+  .hero h1{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;
+    font-size:clamp(34px,6vw,68px);line-height:1.02;letter-spacing:-.02em;max-width:15ch;color:#fff;
+  }
+  .hero h1 em{font-style:normal;color:var(--gold)}
+  .hero .lede{margin-top:26px;max-width:56ch;font-size:clamp(16px,2.1vw,19px);color:#C4D0E2}
+  .hero .actions{margin-top:36px;display:flex;flex-wrap:wrap;gap:14px;align-items:center}
+  .btn{
+    display:inline-flex;align-items:center;gap:10px;
+    font-family:'Space Grotesk';font-weight:600;font-size:15px;
+    padding:14px 24px;border-radius:11px;text-decoration:none;cursor:pointer;border:1px solid transparent;
+    transition:transform .18s ease,box-shadow .18s ease,background .18s ease,border-color .18s ease;
+  }
+  .btn--primary{background:var(--gold);color:var(--navy-deep);box-shadow:0 10px 26px -10px rgba(244,200,74,.6)}
+  .btn--primary:hover{transform:translateY(-2px);box-shadow:0 16px 34px -10px rgba(244,200,74,.7);background:var(--gold-2)}
+  .btn--ghost{background:transparent;color:#fff;border-color:rgba(255,255,255,.28)}
+  .btn--ghost:hover{border-color:var(--gold);color:var(--gold)}
+  .btn .arr{transition:transform .18s ease}
+  .btn--primary:hover .arr{transform:translateX(4px)}
+
+  /* ============ GALERÍA ============ */
+  .gallery{padding:40px 0 8px}
+  .grid{
+    display:grid;gap:16px;
+    grid-template-columns:1.55fr 1fr;
+    grid-template-rows:repeat(2,minmax(150px,1fr));
+    height:clamp(340px,46vw,520px);
+  }
+  .shot{
+    position:relative;overflow:hidden;border-radius:16px;
+    border:1px solid var(--line);background:var(--paper);
+    background-image:
+      linear-gradient(135deg,#eaf0f7,#dde6f1),
+      linear-gradient(rgba(14,39,71,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(14,39,71,.05) 1px,transparent 1px);
+    background-size:cover,22px 22px,22px 22px;
+  }
+  .shot::after{
+    content:attr(data-label);position:absolute;inset:auto 0 0 0;z-index:2;
+    font-family:'JetBrains Mono';font-size:11px;letter-spacing:.03em;color:#fff;padding:9px 14px;
+    background:linear-gradient(0deg,rgba(7,24,46,.82),transparent);
+  }
+  .shot .ph{position:absolute;inset:0;display:grid;place-items:center;z-index:1;color:#7E93B3;font-family:'JetBrains Mono';font-size:12px;text-align:center;padding:16px;opacity:.9}
+  .shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:1;transition:transform .5s ease}
+  .shot:hover img{transform:scale(1.05)}
+  .shot--lg{grid-row:1 / span 2}
+  @media(max-width:720px){
+    .grid{grid-template-columns:1fr 1fr;grid-template-rows:repeat(3,150px);height:auto}
+    .shot--lg{grid-column:1 / span 2;grid-row:auto}
+  }
+
+  /* ============ DESCRIPCIÓN ============ */
+  .about{padding:74px 0 50px}
+  .about .head{display:flex;gap:14px;align-items:baseline;margin-bottom:30px}
+  .about .head .num{font-family:'JetBrains Mono';font-size:13px;color:var(--gold-2)}
+  .about .head h2{font-family:'Space Grotesk';font-weight:600;font-size:clamp(22px,3vw,30px);letter-spacing:-.01em}
+  .cols{display:grid;grid-template-columns:1fr 1fr;gap:38px}
+  .cols p{color:var(--ink-soft);font-size:16px}
+  .cols p + p{margin-top:16px}
+  .cols p b{color:var(--ink);font-weight:600}
+  @media(max-width:720px){.cols{grid-template-columns:1fr;gap:18px}}
+
+  /* ============ LEYENDA / CAPAS (firma) ============ */
+  .legend{
+    margin:24px 0 84px;border:1px solid var(--line);border-radius:20px;background:var(--paper);
+    padding:clamp(26px,4vw,44px);box-shadow:0 30px 60px -44px rgba(14,39,71,.55);
+  }
+  .legend .lab{font-family:'JetBrains Mono';font-size:11px;letter-spacing:.16em;text-transform:uppercase;color:var(--ink-soft);margin-bottom:8px}
+  .legend h3{font-family:'Space Grotesk';font-weight:600;font-size:clamp(20px,2.6vw,26px);margin-bottom:28px;letter-spacing:-.01em}
+  .layers{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:30px}
+  @media(max-width:680px){.layers{grid-template-columns:1fr}}
+  .layer{display:flex;gap:14px;align-items:flex-start;padding:18px;border-radius:13px;background:var(--bg);border:1px solid var(--line-soft);transition:border-color .18s ease,transform .18s ease}
+  .layer:hover{transform:translateY(-3px);border-color:var(--c)}
+  .layer .pin{width:13px;height:13px;border-radius:50%;flex:none;margin-top:5px;background:var(--c);box-shadow:0 0 0 4px color-mix(in srgb,var(--c) 22%,transparent)}
+  .layer b{font-family:'Space Grotesk';font-weight:600;font-size:16px;display:block;margin-bottom:3px;color:var(--ink)}
+  .layer span{font-size:13.5px;color:var(--ink-soft);line-height:1.5}
+  .fields{display:flex;flex-wrap:wrap;gap:10px;padding-top:26px;border-top:1px dashed var(--line)}
+  .chip{
+    font-family:'JetBrains Mono';font-size:12px;color:var(--navy);
+    background:rgba(14,39,71,.06);border:1px solid rgba(14,39,71,.14);padding:7px 12px;border-radius:8px;
+  }
+
+  /* ============ PIE ============ */
+  footer{border-top:1px solid var(--line);padding:30px 0 60px;background:var(--paper)}
+  footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:14px;align-items:center}
+  footer p{font-size:12.5px;color:var(--ink-soft);max-width:62ch}
+  footer .tag{font-family:'JetBrains Mono';font-size:11px;color:var(--gold-2)}
+
+  /* ============ Animación ============ */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media(prefers-reduced-motion:reduce){
+    .reveal{opacity:1;transform:none;transition:none}
+    .shot:hover img,.btn:hover,.layer:hover{transform:none}
+    html{scroll-behavior:auto}
+  }
+</style>
+</head>
+<body>
+
+  <!-- ============ BLOQUE AZUL: cabecera + hero ============ -->
+  <div class="masthead">
+    <header class="topbar">
+      <div class="wrap">
+        <div class="brand">
+          <!-- Si tienes el logo oficial, reemplaza este recuadro por <img src="logo.png" class="mark"> -->
+          <div class="mark">UPE</div>
+          <div class="who">
+            <b>Departamento Administrativo de Planeación</b>
+            <span>Unidad de Proyectos Estratégicos · Distrito de Medellín</span>
+          </div>
+        </div>
+        <div class="coord mono">6.2442° N&nbsp;&nbsp;75.5812° W</div>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="wrap reveal">
+        <span class="eyebrow"><span class="dot"></span> POT · Herramienta de consulta pública</span>
+        <h1>Visor geográfico de <em>proyectos estratégicos</em> aprobados</h1>
+        <p class="lede">Una herramienta interactiva para consultar, en el territorio, los proyectos estratégicos que concretan el modelo de ocupación espacial definido en el POT.</p>
+        <div class="actions">
+          <!-- Cambia el href por el enlace a tu página "VISOR GEOGRÁFICO" dentro del Experience -->
+          <a class="btn btn--primary" href="#">Explorar el visor <span class="arr">→</span></a>
+          <a class="btn btn--ghost" href="#que-es">Cómo funciona</a>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- ============ GALERÍA DE RENDERS ============ -->
+  <section class="gallery">
+    <div class="wrap reveal">
+      <div class="grid">
+        <!-- Para cada render: reemplaza el src por la URL de tu imagen.
+             Si lo dejas vacío, se muestra el marcador cartográfico. -->
+        <figure class="shot shot--lg" data-label="Movilidad · Corredor verde">
+          <div class="ph">render 01<br>tranvía / corredor</div>
+          <img src="" alt="Proyecto de movilidad" onerror="this.style.display='none'">
+        </figure>
+        <figure class="shot" data-label="Espacio público · Parques del Río">
+          <div class="ph">render 02<br>parques del río</div>
+          <img src="" alt="Espacio público" onerror="this.style.display='none'">
+        </figure>
+        <figure class="shot" data-label="Equipamientos · Distrito">
+          <div class="ph">render 03<br>equipamiento</div>
+          <img src="" alt="Equipamiento urbano" onerror="this.style.display='none'">
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ DESCRIPCIÓN ============ -->
+  <section class="about" id="que-es">
+    <div class="wrap reveal">
+      <div class="head">
+        <span class="num mono">[ 01 ]</span>
+        <h2>Qué es esta herramienta</h2>
+      </div>
+      <div class="cols">
+        <div>
+          <p>La <b>Unidad de Proyectos Estratégicos (UPE)</b> gestiona, junto con los distintos actores públicos, la implementación de los proyectos estratégicos que permiten concretar el modelo de ocupación espacial definido en el Plan de Ordenamiento Territorial.</p>
+          <p>El visor geográfico hace didáctica esa consulta y la pone al alcance de las dependencias del conglomerado Distrital, la ciudadanía, los desarrolladores de proyectos y los aplicadores de norma.</p>
+        </div>
+        <div>
+          <p>Sobre el mapa puedes ubicar cada proyecto aprobado y revisar su <b>área de intervención</b>, su naturaleza, su denominación, el periodo de aprobación y los números de radicado de ingreso y salida.</p>
+          <p>Con ello se facilita el acceso a información de interés general y se cumplen las disposiciones de orden nacional sobre <b>transparencia</b> de la información generada por las entidades públicas.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ LEYENDA / CAPAS ============ -->
+  <section class="wrap">
+    <div class="legend reveal">
+      <div class="lab">Leyenda del visor</div>
+      <h3>Qué puedes consultar en el mapa</h3>
+      <div class="layers">
+        <div class="layer" style="--c:#2BA6C9">
+          <span class="pin"></span>
+          <div><b>Vías</b><span>Corredores de movilidad y conectividad del modelo territorial.</span></div>
+        </div>
+        <div class="layer" style="--c:#44B07C">
+          <span class="pin"></span>
+          <div><b>Espacio público</b><span>Parques, corredores verdes y áreas de encuentro ciudadano.</span></div>
+        </div>
+        <div class="layer" style="--c:#EE9A3C">
+          <span class="pin"></span>
+          <div><b>Equipamientos</b><span>Infraestructura para servicios sociales y dotacionales.</span></div>
+        </div>
+      </div>
+      <div class="fields">
+        <span class="chip">Localización</span>
+        <span class="chip">Área de intervención</span>
+        <span class="chip">Naturaleza</span>
+        <span class="chip">Denominación</span>
+        <span class="chip">Periodo de aprobación</span>
+        <span class="chip">Radicado ingreso / salida</span>
+      </div>
+    </div>
+  </section>
+
+  <!-- ============ PIE ============ -->
+  <footer>
+    <div class="wrap">
+      <p>Información de carácter público publicada en cumplimiento de las disposiciones de transparencia de las entidades del Distrito de Medellín.</p>
+      <span class="tag">DAP · UPE — Visor 2024</span>
+    </div>
+  </footer>
+
+  <script>
+    const io = new IntersectionObserver((entries)=>{
+      entries.forEach(e=>{ if(e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
+    },{threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  </script>
+</body>
+</html>
