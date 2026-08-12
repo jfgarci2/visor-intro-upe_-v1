@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Encabezado — Visor Geográfico UPE</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --navy:#0E2747; --navy-2:#143461; --navy-deep:#07182E;
+    --gold:#F4C84A; --gold-2:#E6B62F;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:transparent}
+  body{font-family:'Inter',system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+  .mono{font-family:'JetBrains Mono',monospace;letter-spacing:.02em}
+
+  .banner{
+    position:relative;overflow:hidden;color:#fff;width:100%;
+    background:linear-gradient(160deg,var(--navy-2) 0%,var(--navy) 46%,var(--navy-deep) 100%);
+    border-bottom:3px solid var(--gold);
+  }
+  /* rejilla de coordenadas sutil, igual que la intro */
+  .banner::before{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
+    background-image:
+      linear-gradient(rgba(255,255,255,.05) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(255,255,255,.05) 1px,transparent 1px);
+    background-size:56px 56px;
+    -webkit-mask-image:radial-gradient(120% 120% at 85% 0%,#000 40%,transparent 100%);
+            mask-image:radial-gradient(120% 120% at 85% 0%,#000 40%,transparent 100%);
+  }
+  .inner{
+    position:relative;z-index:2;
+    display:flex;align-items:center;gap:22px;
+    padding:14px clamp(16px,3vw,34px);min-height:96px;
+  }
+  /* marca UPE dorada */
+  .brand{display:flex;align-items:center;gap:14px;flex:none}
+  .mark{
+    width:46px;height:46px;flex:none;border-radius:10px;
+    background:var(--gold);color:var(--navy-deep);
+    display:grid;place-items:center;font-family:'Space Grotesk';font-weight:700;font-size:15px;letter-spacing:.02em;
+  }
+  .who b{font-family:'Space Grotesk';font-weight:600;font-size:13.5px;display:block;color:#fff;line-height:1.2}
+  .who span{font-size:11px;color:#A9BAD2}
+
+  /* separador vertical */
+  .sep{width:1px;height:46px;background:rgba(255,255,255,.16);flex:none}
+
+  /* título central */
+  .title{flex:1;min-width:0}
+  .title .eyebrow{
+    font-family:'JetBrains Mono';font-size:10px;text-transform:uppercase;letter-spacing:.16em;
+    color:var(--gold);display:flex;align-items:center;gap:8px;margin-bottom:5px;
+  }
+  .title .eyebrow .dot{width:6px;height:6px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(244,200,74,.2)}
+  .title h1{
+    font-family:'Space Grotesk',sans-serif;font-weight:600;color:#fff;
+    font-size:clamp(16px,2.1vw,26px);line-height:1.06;letter-spacing:-.01em;
+  }
+  .title h1 em{font-style:normal;color:var(--gold)}
+
+  /* coordenadas a la derecha */
+  .coord{font-size:11px;color:#8FA3C2;white-space:nowrap;flex:none}
+
+  @media(max-width:820px){ .sep,.who{display:none} .coord{display:none} }
+</style>
+</head>
+<body>
+  <div class="banner">
+    <div class="inner">
+      <div class="brand">
+        <!-- Si quieres el escudo oficial, cambia este recuadro por: <img src="URL_DEL_LOGO" class="mark" style="object-fit:contain;background:#fff;padding:4px"> -->
+        <div class="mark">UPE</div>
+        <div class="who">
+          <b>Departamento Administrativo de Planeación</b>
+          <span>Unidad de Proyectos Estratégicos · Distrito de Medellín</span>
+        </div>
+      </div>
+
+      <div class="sep"></div>
+
+      <div class="title">
+        <div class="eyebrow"><span class="dot"></span> POT · Proyectos estratégicos aprobados</div>
+        <h1>Visor geográfico de <em>proyectos estratégicos</em> aprobados</h1>
+      </div>
+
+      <div class="coord mono">6.2442° N&nbsp;&nbsp;75.5812° W</div>
+    </div>
+  </div>
+</body>
+</html>
