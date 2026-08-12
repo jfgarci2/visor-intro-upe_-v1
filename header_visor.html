@@ -22,7 +22,6 @@
     background:linear-gradient(160deg,var(--navy-2) 0%,var(--navy) 46%,var(--navy-deep) 100%);
     border-bottom:3px solid var(--gold);
   }
-  /* rejilla de coordenadas sutil, igual que la intro */
   .banner::before{
     content:"";position:absolute;inset:0;pointer-events:none;opacity:.5;
     background-image:
@@ -37,7 +36,6 @@
     display:flex;align-items:center;gap:22px;
     padding:14px clamp(16px,3vw,34px);min-height:96px;
   }
-  /* marca UPE dorada */
   .brand{display:flex;align-items:center;gap:14px;flex:none}
   .mark{
     width:46px;height:46px;flex:none;border-radius:10px;
@@ -47,10 +45,8 @@
   .who b{font-family:'Space Grotesk';font-weight:600;font-size:13.5px;display:block;color:#fff;line-height:1.2}
   .who span{font-size:11px;color:#A9BAD2}
 
-  /* separador vertical */
   .sep{width:1px;height:46px;background:rgba(255,255,255,.16);flex:none}
 
-  /* título central */
   .title{flex:1;min-width:0}
   .title .eyebrow{
     font-family:'JetBrains Mono';font-size:10px;text-transform:uppercase;letter-spacing:.16em;
@@ -63,7 +59,6 @@
   }
   .title h1 em{font-style:normal;color:var(--gold)}
 
-  /* coordenadas a la derecha */
   .coord{font-size:11px;color:#8FA3C2;white-space:nowrap;flex:none}
 
   @media(max-width:820px){ .sep,.who{display:none} .coord{display:none} }
@@ -73,7 +68,6 @@
   <div class="banner">
     <div class="inner">
       <div class="brand">
-        <!-- Si quieres el escudo oficial, cambia este recuadro por: <img src="URL_DEL_LOGO" class="mark" style="object-fit:contain;background:#fff;padding:4px"> -->
         <div class="mark">UPE</div>
         <div class="who">
           <b>Departamento Administrativo de Planeación</b>
@@ -84,7 +78,7 @@
       <div class="sep"></div>
 
       <div class="title">
-        <div class="eyebrow"><span class="dot"></span> POT · Proyectos estratégicos aprobados</div>
+        <div class="eyebrow"><span class="dot"></span> Proyectos estratégicos aprobados</div>
         <h1>Visor geográfico de <em>proyectos estratégicos</em> aprobados</h1>
       </div>
 
